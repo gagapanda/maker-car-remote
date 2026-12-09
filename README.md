@@ -1,2 +1,9 @@
-# maker-car-remote
-GitHub Releases for the Maker Car Android Bluetooth remote
+# 创客小车安卓遥控器
+
+通过经典蓝牙连接小车 `DLD`，支持连续摇杆、左右 90° 转向、速度调节和防撞开关。
+
+## 安装与更新
+
+- 首次安装或从 1.1 升级，前往 [最新版发布页](https://github.com/gagapanda/maker-car-remote/releases/latest) 下载 `maker_car_remote.apk`。现有 1.1 可以直接覆盖安装。
+- 从 1.2 开始，打开 App 并点击首页右上角的「检查更新」。有新版时，按安卓提示确认安装。首次从 App 内安装，系统可能要求允许「创客小车」安装未知应用。
+- App 更新只更新手机遥控器。小车端继续使用支持全向摇杆协议的固件。
