@@ -1,6 +1,6 @@
 # 创客小车安卓遥控器
 
-通过经典蓝牙连接 `DLD` 履带小车。支持摇杆、横屏体感、虚拟仪表、超声波扫描和图形化动作编程。
+通过经典蓝牙连接 `DLD` 履带小车。支持摇杆、横屏体感、虚拟仪表、超声波扫描和图形化动作编程。课程已结课，手机端和车端源码见[文末](#源码)。
 
 **[下载最新版安卓 APK](https://github.com/gagapanda/maker-car-remote/releases/latest/download/maker_car_remote.apk)** · [下载 1.31 配套固件](https://github.com/gagapanda/maker-car-remote/releases/download/v1.31/car_m3_lab_131.hex) · [查看发布记录](https://github.com/gagapanda/maker-car-remote/releases)
 
@@ -60,5 +60,21 @@ App 内的「检查更新」只更新手机应用。更换固件需单独操作�
 切到后台或旋转屏幕导致界面重建时，App 会请求停车并断开连接。旋转后保留档位，需手动重连。通过 App 打开系统照片或音频选择器时会先停车并保持蓝牙连接。
 
 早期报警固件和配套源码见 [1.18 发布页](https://github.com/gagapanda/maker-car-remote/releases/tag/v1.18)。
+
+## 源码
+
+| 目录 | 内容 |
+| --- | --- |
+| `android_remote/` | 安卓遥控器源码（Java，原生 View）。`src/` 是应用代码，`res/` 是资源，`tests/` 是 13 组主机回归测试，每类带 `main` 方法；`build.ps1` 调用 Android SDK 35 和 JDK 17 编译、签名并生成 APK。 |
+| `bluetooth_remote/` | 车端 Arduino 源码（Mega 2560），与 1.31 固件 `car_m3_lab_131.hex` 一致，包含协议说明 `LAB_PROTOCOL.md`。 |
+| `firmware/` | 历代固件的 `.hex`、对应源码压缩包，以及 `历史版本/` 下的早期版本。 |
+
+构建 App 时把工程放在纯英文路径下，aapt2 读取中文路径会报错：
+
+```powershell
+.\build.ps1 -SdkPath <Android SDK 路径> -JavaPath <JDK 17 路径> -OutputPath .\maker_car_remote.apk
+```
+
+发布版由本地调试密钥签名，仓库不包含该密钥。自己构建的 APK 签名不同，安装前需先卸载手机上的发布版。车端固件可用 Arduino IDE 打开 `bluetooth_remote/bluetooth_remote.ino` 编译，接线和驱动配置要按本项目硬件来。
 
 1.32 只更新手机端，车端固件与 1.31 相同。APK 已通过签名校验和 13 组 Java 回归；界面由原生代码重做，MuMu 模拟器未能启动，实机画面和操作仍待验证。
